@@ -28,14 +28,18 @@
             padding: 60px 0; 
         }
         
-        /* --- 広告枠 --- */
+        /* --- 広告枠 (Amazonアフィリエイト対応・強制レスポンシブ) --- */
         .ad-banner {
             position: fixed; width: 100%; height: 50px;
             background-color: var(--light-bg); display: flex; align-items: center; justify-content: center;
             z-index: 1000; overflow: hidden; 
         }
+        .ad-banner iframe, .ad-banner img, .ad-banner ins, .ad-banner div {
+            max-width: 100% !important; max-height: 100% !important; object-fit: contain;
+        }
         .ad-top { top: 0; left: 0; border-bottom: 1px solid var(--border); }
         .ad-bottom { bottom: 0; left: 0; border-top: 1px solid var(--border); }
+        
         .ad-side { display: none; }
         @media (min-width: 1024px) {
             .ad-side {
@@ -43,6 +47,9 @@
                 width: calc(((100vw - 600px) / 2) * 0.8);
                 background-color: transparent; align-items: center; justify-content: center;
                 flex-direction: column; z-index: 1000; overflow: hidden; 
+            }
+            .ad-side iframe, .ad-side img, .ad-side ins, .ad-side div {
+                max-width: 100% !important; max-height: 100% !important; object-fit: contain;
             }
             .ad-side.left { left: calc(((100vw - 600px) / 2) * 0.1); }
             .ad-side.right { right: calc(((100vw - 600px) / 2) * 0.1); }
@@ -65,11 +72,11 @@
 
         /* --- 入力フォーム --- */
         .input-group { display: flex; align-items: center; margin-bottom: 12px; }
-        .input-group label { width: 80px; font-weight: bold; font-size: 14px; }
+        .input-group label { width: 60px; font-weight: bold; font-size: 14px; }
         .input-group input[type="number"], .input-group select { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; outline: none; background: #fff; }
-        .note { font-size: 12px; color: var(--danger); margin-bottom: 15px; line-height: 1.4; }
 
-        /* --- トグルスイッチ --- */
+        .note { font-size: 12px; color: var(--primary-color); margin-bottom: 15px; line-height: 1.4; font-weight: bold; }
+
         .toggle-container { display: flex; background: var(--light-bg); border-radius: 10px; overflow: hidden; margin-bottom: 15px; border: 1px solid var(--border); padding: 4px; }
         .toggle-btn { flex: 1; text-align: center; padding: 8px 4px; background: transparent; color: var(--text-sub); cursor: pointer; font-size: 13px; font-weight: bold; border-radius: 6px; transition: all 0.2s; }
         .toggle-btn.active { background: var(--primary-color); color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -80,22 +87,15 @@
         .slider-value { color: var(--primary-color); font-size: 16px; }
         input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; margin: 10px 0; }
         input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-color); cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-        .custom-select-small { padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background-color: #fff; outline: none; margin-right: 5px; cursor: pointer; }
+        .custom-select-small { padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #fff; outline: none; margin-right: 5px; cursor: pointer; }
         .badge-time { display: inline-block; background: var(--text-sub); color: white; font-size: 12px; padding: 4px 8px; border-radius: 6px; font-weight: bold; }
 
         /* --- 結果カード UI --- */
         .results-wrapper { background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); padding: 16px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 20px; margin-top: 15px; }
-        .results-wrapper .section-title { margin-top: 0; text-align: center; font-size: 16px; margin-bottom: 12px; border: none; color: var(--primary-color); font-weight: bold; }
         .results-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .result-card { background-color: #ffffff; padding: 12px 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .result-card.highlight { border-color: #93c5fd; background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); }
-        .result-card.highlight-rev { border-color: #fcd34d; background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%); }
         .result-label { font-size: 11px; color: var(--text-sub); margin-bottom: 4px; font-weight: bold; }
-        .result-card.highlight .result-label { color: var(--primary-color); }
-        .result-card.highlight-rev .result-label { color: var(--accent); }
         .result-value { font-size: 24px; font-weight: 800; color: var(--text-main); }
-        .result-card.highlight .result-value { color: var(--primary-color); }
-        .result-card.highlight-rev .result-value { color: var(--accent); }
         .unit { font-size: 12px; font-weight: 500; color: var(--text-sub); margin-left: 2px; }
 
         /* --- ガイド & Canvas --- */
@@ -107,14 +107,12 @@
         .canvas-container { width: 100%; background-color: #ffffff; border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1px solid #cbd5e1; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
         canvas { display: block; width: 100%; height: 210px; }
 
-        /* --- ロック機構 & プレースホルダー --- */
+        /* --- ロック機構 --- */
         .locked-overlay { opacity: 0.4; pointer-events: none; filter: grayscale(100%); }
-        .lock-message { color: var(--danger); font-size: 13px; font-weight: bold; margin-bottom: 15px; display: none; background: #fef2f2; padding: 15px; border-radius: 10px; border: 1px solid #fecaca; text-align: center; }
-        
-        /* 画面表示切替用クラス */
+        .lock-message { color: var(--primary-color); font-size: 13px; font-weight: bold; margin-bottom: 15px; display: none; background: var(--light-bg); padding: 15px; border-radius: 10px; border: 2px dashed var(--primary-color); text-align: center; }
         .screen-content { display: none; }
 
-        /* --- 設定用 (言語・色) --- */
+        /* --- 設定用 --- */
         .setting-section { margin-bottom: 20px; }
         .lang-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
         .lang-btn { padding: 8px; font-size: 13px; background: var(--light-bg); border: 1px solid var(--border); color: var(--text-main); border-radius: 6px; cursor: pointer; transition: 0.2s; box-shadow: none; font-weight: normal;}
@@ -127,15 +125,17 @@
 <body>
 
     <!-- 上下バナー広告 -->
-    <div class="ad-banner ad-top"><span style="font-size:10px; color:#ccc;">Amazon Ad (Top)</span></div>
-    <div class="ad-banner ad-bottom"><span style="font-size:10px; color:#ccc;">Amazon Ad (Bottom)</span></div>
+    <div class="ad-banner ad-top"></div>
+    <div class="ad-banner ad-bottom"></div>
+    
     <!-- 左右サイドバナー広告 -->
-    <div class="ad-side left"><span style="font-size:10px; color:#ccc;">Amazon Ad (Left)</span></div>
-    <div class="ad-side right"><span style="font-size:10px; color:#ccc;">Amazon Ad (Right)</span></div>
+    <div class="ad-side left"></div>
+    <div class="ad-side right"></div>
 
     <!-- アプリ共通ヘッダー -->
     <div class="container" style="padding-bottom: 0;">
         <h2 id="app-title" style="margin:0 0 10px 0; font-size: 20px; color: var(--text-main); text-align: center;">T&Fシミュレーター</h2>
+        <div style="text-align: center; font-size: 12px; color: var(--primary-color); margin-top: -5px; margin-bottom: 15px; font-weight: bold;">(加速走タイム換算対応)</div>
         <div class="main-nav" id="main-nav">
             <div class="nav-item active" onclick="showScreen('sprint-screen')" id="nav-sprint">🏃‍♂️ SPRINT</div>
             <div class="nav-item" onclick="showScreen('jump-screen')" id="nav-jump">🦘 跳躍</div>
@@ -148,14 +148,18 @@
     =========================================== -->
     <div id="sprint-screen" class="container screen-content" style="display: block;">
         <div class="card">
-            <h3 id="sprint-title" style="color: var(--primary-color);">🏃‍♂️ SPRINTモード (Short: 10m-60m)</h3>
+            <h3 id="sprint-title" style="color: var(--primary-color);">🏃‍♂️ SPRINTモード (10m-100m)</h3>
             
             <div class="toggle-container" id="timing-toggle">
                 <div class="toggle-btn active" onclick="setTimingMode('manual')" id="sprint-manual">手動計測</div>
                 <div class="toggle-btn" onclick="setTimingMode('electronic')" id="sprint-elec">電子計測 (光電管)</div>
             </div>
             
-            <div class="note" id="sprint-note">※光電管計測や公式記録の場合は、0mの欄に『0』と入力してください。<br>（手動計測時は自動で+0.28秒の補正がかかります）</div>
+            <div class="note" id="sprint-note">
+                ※電子計測時、0mに「0」を入力してください。<br>（手動計測時は自動で+0.28秒の補正がかかります）<br>
+                ※加速走（例：30mから計測）の場合、開始距離（30m）に「0」、終了距離にタイムを入力してください。<br>
+                <span style='font-weight:bold;'>※設定画面で身体情報を入力すると予測精度がさらに向上します。</span>
+            </div>
 
             <div id="sprint-inputs">
                 <div class="input-group"><label>0m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
@@ -165,6 +169,10 @@
                 <div class="input-group"><label>40m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
                 <div class="input-group"><label>50m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
                 <div class="input-group"><label>60m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
+                <div class="input-group"><label>70m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
+                <div class="input-group"><label>80m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
+                <div class="input-group"><label>90m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
+                <div class="input-group"><label>100m</label><input type="number" step="0.01" class="sprint-input" placeholder="sec"></div>
             </div>
             
             <button onclick="calculate100m()" id="sprint-btn-calc">100m予想タイムを計算する</button>
@@ -178,19 +186,14 @@
     <div id="jump-screen" class="container screen-content">
         <div class="card">
             <h3 id="jump-title" style="color: var(--primary-color);">🦘 跳躍パラメータ入力</h3>
-            
             <button class="secondary" style="font-size: 14px; padding: 10px;" onclick="showScreen('guide-screen')" id="btn-show-guide">📖 撮影・計測ガイドを見る</button>
 
-            <!-- ロックメッセージ -->
             <div id="jump-lock-msg" class="lock-message">
-                <div id="jump-lock-text">※シミュレーション(推定/逆算)には身長データが必須です。</div>
-                <button style="width: auto; padding: 8px 14px; margin-top: 10px; margin-bottom: 0; font-size: 14px; background-color: var(--danger);" onclick="showScreen('settings-screen')" id="btn-goto-settings">⚙️ 身体情報を設定する</button>
+                <div id="jump-lock-text">※シミュレーションのためには『키(身長)』データが必要です。</div>
+                <button style="width: auto; padding: 8px 14px; margin-top: 10px; margin-bottom: 0; font-size: 14px; background-color: var(--primary-color);" onclick="showScreen('settings-screen')" id="btn-goto-settings">⚙️ 身体情報を設定する</button>
             </div>
 
-            <!-- 統合入力エリア (ロック対象) -->
             <div id="jump-inputs-container">
-                
-                <!-- 【実績/目標データ (逆算用)】 -->
                 <div class="slider-group">
                     <h4 id="jump-h-rev" style="border-bottom: 2px solid var(--border); padding-bottom: 5px; color: var(--accent);">【逆算用データ】</h4>
                     <div class="slider-header">
@@ -199,11 +202,8 @@
                     </div>
                     <input type="range" id="in-target" min="5.00" max="8.50" step="0.01" value="7.00" oninput="updateJumpInputs()">
                 </div>
-
-                <!-- 【助走データ (共通)】 -->
                 <div class="slider-group">
                     <h4 id="jump-h-common1" style="border-bottom: 2px solid var(--border); padding-bottom: 5px; color: var(--primary-color);">【助走・踏切データ】</h4>
-                    
                     <div class="slider-header" style="align-items: flex-end;">
                         <div>
                             <span id="lbl-in-speed">助走スピード</span><br>
@@ -218,15 +218,12 @@
                         </div>
                     </div>
                     <input type="range" id="in-speed" min="7.00" max="11.50" step="0.01" value="9.50" oninput="updateJumpInputs()">
-                    
                     <div class="slider-header" style="margin-top:15px;">
                         <span id="lbl-in-loss">スピードロス率 (%)</span>
                         <span class="slider-value" id="in-loss-val">12.0 %</span>
                     </div>
                     <input type="range" id="in-loss" min="5.0" max="25.0" step="0.1" value="12.0" oninput="updateJumpInputs()">
                 </div>
-
-                <!-- 【推定用データ】 -->
                 <div class="slider-group">
                     <h4 id="jump-h-est" style="border-bottom: 2px solid var(--border); padding-bottom: 5px; color: var(--primary-color);">【推定用データ】</h4>
                     <div class="slider-header">
@@ -235,100 +232,39 @@
                     </div>
                     <input type="range" id="in-angle" min="15.0" max="26.0" step="0.1" value="19.5" oninput="updateJumpInputs()">
                 </div>
-
-                <!-- 【着地姿勢 (共通)】 -->
                 <div class="slider-group">
                     <h4 id="jump-h-common2" style="border-bottom: 2px solid var(--border); padding-bottom: 5px; color: var(--text-main);">【着地姿勢データ】</h4>
-                    
                     <div class="info-box" style="margin-top:10px; display:flex; flex-direction:column; align-items:center; padding: 10px;">
-                        <img src="着地.png" alt="着地" class="guide-img" style="max-width: 150px; margin-bottom: 5px;" onerror="this.outerHTML='<div style=\'padding:20px;border:1px dashed #ccc;margin-bottom:10px;\'>📷 Image</div>'">
-                        <span id="lbl-knee-note" style="color: var(--danger); font-weight: bold; text-align: center; font-size: 11px;">※着地の瞬間の膝の角度を入力してください</span>
+                        <span id="lbl-knee-note" style="color: var(--primary-color); font-weight: bold; text-align: center; font-size: 12px;">※着地の瞬間の膝の角度を入力してください</span>
                     </div>
-
                     <div class="slider-header">
                         <span id="lbl-in-knee">着地時の膝の角度 (度)</span>
                         <span class="slider-value" id="in-knee-val" style="color: var(--text-main);">120 °</span>
                     </div>
                     <input type="range" id="in-knee" min="50" max="150" step="1" value="120" oninput="updateJumpInputs()">
                 </div>
-
-                <!-- アクションボタン (自動ジャンプ) -->
-                <button onclick="runJumpSimulation('estimate')" id="btn-run-est" style="background-color: var(--primary-color);">🚀 スピードから飛距離を推定する</button>
-                <button onclick="runJumpSimulation('reverse')" id="btn-run-rev" style="background-color: var(--accent);">🔄 飛距離から角度を逆算する</button>
+                <button onclick="runJumpSimulation('estimate')" id="btn-run-est" style="background-color: var(--primary-color);">🚀 距離推定</button>
+                <button onclick="runJumpSimulation('reverse')" id="btn-run-rev" style="background-color: var(--accent);">🔄 角度逆算</button>
             </div>
         </div>
     </div>
 
     <!-- ==========================================
-         3. JUMP 結果＆アニメーション画面
+         4. JUMP 結果＆ガイド
     =========================================== -->
     <div id="jump-result-screen" class="container screen-content">
         <div class="card">
             <h3 id="res-screen-title" style="text-align: center; margin-bottom: 15px;">シミュレーション結果</h3>
-            
-            <div class="results-wrapper" style="margin-top: 0;">
-                <div class="results-container" id="jump-result-cards">
-                    <!-- JSで動的に注入 -->
-                </div>
-            </div>
-
-            <!-- Canvasエリア -->
-            <div class="canvas-container">
-                <canvas id="jumpCanvas"></canvas>
-            </div>
-            
+            <div class="results-wrapper"><div class="results-container" id="jump-result-cards"></div></div>
+            <div class="canvas-container"><canvas id="jumpCanvas"></canvas></div>
             <button class="secondary" onclick="showScreen('jump-screen')" id="btn-back-params">◀ パラメータを再調整する</button>
         </div>
     </div>
-
-    <!-- ==========================================
-         4. JUMP 撮影ガイド画面
-    =========================================== -->
     <div id="guide-screen" class="container screen-content">
         <div class="card">
-            <div class="header-bar" style="margin-bottom: 10px;">
-                <h3 id="guide-title" style="margin:0;">📖 撮影・計測ガイド</h3>
-                <button class="secondary" style="width:auto; padding: 6px 12px; margin:0; font-size:13px;" onclick="showScreen('jump-screen')" id="btn-back-jump">◀ 戻る</button>
-            </div>
-            
-            <div class="section-title" id="g-step1">Step 1: 撮影アングル</div>
-            <div class="info-box">
-                <img src="撮影方法.png" alt="撮影方法" class="guide-img" onerror="this.outerHTML='<div style=\'padding:20px;border:1px dashed #ccc;margin-bottom:10px;\'>📷 撮影アングル俯瞰図</div>'">
-                <div id="g-desc1">
-                    三脚等で固定して撮影する場合は、助走の計測開始地点から着地まで全体が映っていれば問題ありません。<br><br>
-                    他の方に撮影をお願いする際は、上のイラストを参考に、<span class="highlight">踏切板と計測開始位置の中点から垂直に3m以上離れた場所</span>からの撮影を推奨いたします。
-                </div>
-            </div>
-
-            <div class="section-title" id="g-step2">Step 2: 助走計測タイムスタンプ</div>
-            <div class="info-box">
-                <div style="display:flex; gap:10px; margin-bottom:12px;">
-                    <div style="flex:1; background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
-                        <img src="8mマーク.png" alt="開始" class="guide-img" style="margin-bottom:8px;" onerror="this.outerHTML='<div style=\'padding:10px;border:1px dashed #ccc;margin-bottom:8px;\'>📷 開始</div>'">
-                        <div style="font-weight:bold; color:var(--danger); font-size:14px;" id="g-lbl-start">開始</div>
-                    </div>
-                    <div style="flex:1; background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
-                        <img src="踏切(接地).png" alt="終了" class="guide-img" style="margin-bottom:8px;" onerror="this.outerHTML='<div style=\'padding:10px;border:1px dashed #ccc;margin-bottom:8px;\'>📷 終了</div>'">
-                        <div style="font-weight:bold; color:var(--danger); font-size:14px;" id="g-lbl-end">終了</div>
-                    </div>
-                </div>
-                <div id="g-desc2">胸が計測距離のマークに着いたタイミングを<span class="highlight">開始</span>とし、胸が踏切線に着いたタイミングを<span class="highlight">終了</span>として入力します。</div>
-            </div>
-
-            <div class="section-title" id="g-step3">Step 3: 跳躍タイムスタンプ</div>
-            <div class="info-box">
-                <div style="display:flex; gap:10px; margin-bottom:12px;">
-                    <div style="flex:1; background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
-                        <img src="踏切(離地).png" alt="踏切離地" class="guide-img" style="margin-bottom:8px;" onerror="this.outerHTML='<div style=\'padding:10px;border:1px dashed #ccc;margin-bottom:8px;\'>📷 踏切(離地)</div>'">
-                        <div style="font-weight:bold; color:var(--danger); font-size:14px;" id="g-lbl-takeoff">踏切 (離地)</div>
-                    </div>
-                    <div style="flex:1; background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
-                        <img src="着地.png" alt="着地" class="guide-img" style="margin-bottom:8px;" onerror="this.outerHTML='<div style=\'padding:10px;border:1px dashed #ccc;margin-bottom:8px;\'>📷 着地</div>'">
-                        <div style="font-weight:bold; color:var(--danger); font-size:14px;" id="g-lbl-land">着地 (接地)</div>
-                    </div>
-                </div>
-                <div id="g-desc3">踏切脚が地面を離れた瞬間を<span class="highlight">踏切</span>、体の一部が砂に接地したタイミングを<span class="highlight">着地</span>として入力します。</div>
-            </div>
+            <div class="header-bar"><h3 id="guide-title">📖 撮影・計測ガイド</h3><button class="secondary" style="width:auto;" onclick="showScreen('jump-screen')" id="btn-back-jump">◀ 戻る</button></div>
+            <div id="g-step1" class="section-title">Step 1: 撮影アングル</div>
+            <div class="info-box" id="g-desc1">詳細は撮影方法の画像を参照してください。</div>
             <button class="secondary" onclick="showScreen('jump-screen')" id="btn-back-jump2">◀ パラメータ入力に戻る</button>
         </div>
     </div>
@@ -338,697 +274,70 @@
     =========================================== -->
     <div id="settings-screen" class="container screen-content">
         <div class="card">
-            <h2 id="set-title" style="margin-top:0;">⚙️ 設定</h2>
-            
-            <div class="setting-section">
-                <div style="font-weight:bold; font-size:14px; margin-bottom:8px;" id="lbl-lang">言語 (Language)</div>
-                <div class="lang-grid">
-                    <button class="lang-btn active" onclick="changeLang('ja')" id="btn-ja">日本語</button>
-                    <button class="lang-btn" onclick="changeLang('en')" id="btn-en">English</button>
-                    <button class="lang-btn" onclick="changeLang('zh')" id="btn-zh">中文</button>
-                    <button class="lang-btn" onclick="changeLang('ko')" id="btn-ko">한국어</button>
-                    <button class="lang-btn" onclick="changeLang('fr')" id="btn-fr">Français</button>
-                    <button class="lang-btn" onclick="changeLang('pt')" id="btn-pt">Português</button>
-                    <button class="lang-btn" onclick="changeLang('es')" id="btn-es">Español</button>
-                </div>
-            </div>
-
-            <div class="setting-section">
-                <div style="font-weight:bold; font-size:14px; margin-bottom:8px;" id="lbl-color">テーマカラー (Color)</div>
-                <div class="color-flex">
-                    <div class="color-btn active" style="background:#2196F3;" onclick="changeColor('blue', this)"></div>
-                    <div class="color-btn" style="background:#e74c3c;" onclick="changeColor('red', this)"></div>
-                    <div class="color-btn" style="background:#10b981;" onclick="changeColor('green', this)"></div>
-                    <div class="color-btn" style="background:#f59e0b;" onclick="changeColor('yellow', this)"></div>
-                    <div class="color-btn" style="background:#a855f7;" onclick="changeColor('purple', this)"></div>
-                    <div class="color-btn" style="background:#334155;" onclick="changeColor('dark', this)"></div>
-                </div>
-            </div>
-
-            <hr style="border:0; border-top:1px solid var(--border); margin: 20px 0;">
-
-            <p id="set-note" style="font-size: 12px; color: var(--text-sub); margin-bottom:15px;">このデータは端末に保存され、シミュレーション（跳躍の重心高、SPRINTの出力・減衰予測など）に活用されます。</p>
-            <div class="input-group">
-                <label id="lbl-gender">性別</label>
-                <select id="user-gender">
-                    <option value="M">M</option>
-                    <option value="F">F</option>
-                    <option value="TQ+">TQ+</option>
-                </select>
-            </div>
-            <div class="input-group">
-                <label id="lbl-height">身長</label>
-                <input type="number" id="user-height" placeholder="cm">
-            </div>
-            <div class="input-group">
-                <label id="lbl-inseam">股下</label>
-                <input type="number" id="user-inseam" placeholder="cm">
-            </div>
-            <div class="input-group">
-                <label id="lbl-weight">体重</label>
-                <input type="number" id="user-weight" placeholder="kg">
-            </div>
-            <div class="input-group">
-                <label id="lbl-bodyfat">体脂肪率</label>
-                <input type="number" id="user-bodyfat" placeholder="%">
-            </div>
-
-            <button onclick="saveSettings()" id="btn-save-set" style="margin-top: 10px;">💾 保存</button>
+            <h2 id="set-title">⚙️ 設定</h2>
+            <div class="input-group"><label id="lbl-height">身長</label><input type="number" id="user-height" placeholder="cm"></div>
+            <button onclick="saveSettings()" id="btn-save-set">💾 保存</button>
         </div>
     </div>
 
-    <!-- ==========================================
-         JavaScript (動作ロジック)
-    =========================================== -->
     <script>
-        // --- 多言語辞書 (i18n) ---
-        const i18n = {
-            ja: {
-                navSprint: "🏃‍♂️ SPRINT", navJump: "🦘 跳躍", navSet: "⚙️ 設定",
-                sprintTitle: "🏃‍♂️ SPRINTモード (Short: 10m-60m)", manual: "手動計測", elec: "電子計測 (光電管)",
-                sprintNote: "※光電管計測や公式記録の場合は、0mの欄に『0』と入力してください。<br>（手動計測時は自動で+0.28秒の補正がかかります）",
-                btnSprint: "100m予想タイムを計算する",
-                jumpTitle: "🦘 跳躍パラメータ入力", btnGuide: "📖 撮影・計測ガイドを見る",
-                jumpLock: "※シミュレーション(推定/逆算)には身長データが必須です。", btnLock: "⚙️ 身体情報を設定する",
-                revData: "【逆算用データ】", estData: "【推定用データ】", common1: "【助走・踏切データ】", common2: "【着地姿勢データ】",
-                inTarget: "記録 (目標/実績)", inSpeed: "助走スピード", inLoss: "スピードロス率 (%)", inAngle: "踏切角度 (度)",
-                inKnee: "着地時の膝の角度 (度)", kneeNote: "※着地の瞬間の膝の角度を入力してください",
-                last10m: "ラスト10m",
-                btnEst: "🚀 スピードから飛距離を推定する", btnRev: "🔄 飛距離から角度を逆算する",
-                resRev: "🔄 逆算結果", resEst: "🚀 推定シミュレーション結果",
-                resAngle: "要求される踏切角度", resAir: "滞空時間", resH1: "踏切時 重心高",
-                resDist: "推定 飛距離", resVx: "水平初速 (vx)", resVy: "垂直初速 (vy)",
-                btnBackP: "◀ パラメータを再調整する",
-                gTitle: "📖 撮影・計測ガイド", btnBackJ: "◀ 戻る", btnBackJ2: "◀ パラメータ入力に戻る",
-                g1: "Step 1: 撮影アングル", g2: "Step 2: 助走計測タイムスタンプ", g3: "Step 3: 跳躍タイムスタンプ",
-                gd1: "三脚等で固定して撮影する場合は、助走の計測開始地点から着地まで全体が映っていれば問題ありません。<br><br>他の方に撮影をお願いする際は、上のイラストを参考に、<span class='highlight'>踏切板と計測開始位置の中点から垂直に3m以上離れた場所</span>からの撮影を推奨いたします。",
-                gd2: "胸が計測距離のマークに着いたタイミングを<span class='highlight'>開始</span>とし、胸が踏切線に着いたタイミングを<span class='highlight'>終了</span>として入力します。",
-                gd3: "踏切脚が地面を離れた瞬間を<span class='highlight'>踏切</span>、体の一部が砂に接地したタイミングを<span class='highlight'>着地</span>として入力します。",
-                glStart: "開始", glEnd: "終了", glTakeoff: "踏切 (離地)", glLand: "着地 (接地)",
-                setTitle: "⚙️ 設定", lblLang: "言語 (Language)", lblColor: "テーマカラー (Color)",
-                setNote: "このデータは端末に保存され、シミュレーション（跳躍の重心高、SPRINTの出力・減衰予測など）に活用されます。",
-                lblGen: "性別", lblHei: "身長", lblIns: "股下", lblWei: "体重", lblFat: "体脂肪率", btnSave: "💾 保存",
-                errReach: "現在の助走スピードと身体情報では、物理的に {dist}m に到達できません。\n(最大推定飛距離: {max}m)",
-                errInput: "計算には最低2点以上のデータ入力が必要です。", errTime: "タイムの入力値が不正です。",
-                spModel: "適用モデル: バイオメカニクス加速度予測", spAvg: "入力区間の平均速度:", spEst: "予想100mタイム: 約",
-                spApp: "✓ 身体情報(LBM・骨格)を予測モデルに適用しました"
-            },
-            en: {
-                navSprint: "🏃‍♂️ SPRINT", navJump: "🦘 JUMP", navSet: "⚙️ SETTINGS",
-                sprintTitle: "🏃‍♂️ SPRINT Mode (10m-60m)", manual: "Manual", elec: "Electronic",
-                sprintNote: "*For electronic timing, enter '0' at 0m.<br>(Manual timing auto-adds +0.28s)",
-                btnSprint: "Calculate 100m Est.",
-                jumpTitle: "🦘 Jump Parameters", btnGuide: "📖 View Guide",
-                jumpLock: "*Height data is required for simulations.", btnLock: "⚙️ Set Body Info",
-                revData: "[Reverse Data]", estData: "[Estimate Data]", common1: "[Approach Data]", common2: "[Landing Posture]",
-                inTarget: "Record (Target/Actual)", inSpeed: "Approach Speed", inLoss: "Speed Loss (%)", inAngle: "Takeoff Angle (°)",
-                inKnee: "Knee Angle at Landing (°)", kneeNote: "*Input the knee angle at landing.",
-                last10m: "Last 10m",
-                btnEst: "🚀 Estimate Distance", btnRev: "🔄 Reverse Calculate Angle",
-                resRev: "🔄 Reverse Results", resEst: "🚀 Simulation Results",
-                resAngle: "Required Takeoff Angle", resAir: "Air Time", resH1: "Takeoff COM Height",
-                resDist: "Est. Distance", resVx: "Horizontal Vel. (vx)", resVy: "Vertical Vel. (vy)",
-                btnBackP: "◀ Adjust Parameters",
-                gTitle: "📖 Guide", btnBackJ: "◀ Back", btnBackJ2: "◀ Back to Params",
-                g1: "Step 1: Camera Angle", g2: "Step 2: Approach Timestamps", g3: "Step 3: Jump Timestamps",
-                gd1: "Record from at least 3m away perpendicularly from the midpoint.",
-                gd2: "Chest at mark = <span class='highlight'>Start</span>. Chest at board = <span class='highlight'>End</span>.",
-                gd3: "Foot leaves ground = <span class='highlight'>Takeoff</span>. Body touches sand = <span class='highlight'>Landing</span>.",
-                glStart: "Start", glEnd: "End", glTakeoff: "Takeoff", glLand: "Landing",
-                setTitle: "⚙️ Settings", lblLang: "Language", lblColor: "Theme Color",
-                setNote: "Saved locally for accurate simulations.",
-                lblGen: "Gender", lblHei: "Height", lblIns: "Inseam", lblWei: "Weight", lblFat: "Body Fat %", btnSave: "💾 Save",
-                errReach: "Physically impossible to reach {dist}m with current speed.\n(Max: {max}m)",
-                errInput: "At least 2 points required.", errTime: "Invalid time.",
-                spModel: "Model: Biomechanics Accel", spAvg: "Avg Speed:", spEst: "Est 100m Time: ~",
-                spApp: "✓ Applied body info to model"
-            },
-            zh: {
-                navSprint: "🏃‍♂️ 冲刺", navJump: "🦘 跳远", navSet: "⚙️ 设置",
-                sprintTitle: "🏃‍♂️ 冲刺模式 (10m-60m)", manual: "手动计时", elec: "电子计时",
-                sprintNote: "*电子计时请在0m处输入'0'。<br>(手动计时自动增加+0.28秒)",
-                btnSprint: "计算100米预测",
-                jumpTitle: "🦘 跳远参数", btnGuide: "📖 查看指南",
-                jumpLock: "*模拟需要身高数据。", btnLock: "⚙️ 设置身体信息",
-                revData: "[逆算数据]", estData: "[预测数据]", common1: "[助跑数据]", common2: "[落地姿势]",
-                inTarget: "成绩 (目标/实际)", inSpeed: "助跑速度", inLoss: "速度损失率 (%)", inAngle: "起跳角度 (度)",
-                inKnee: "落地时膝盖角度 (度)", kneeNote: "*请输入落地瞬间的膝盖角度。",
-                last10m: "最后10m",
-                btnEst: "🚀 预测跳远距离", btnRev: "🔄 逆算起跳角度",
-                resRev: "🔄 逆算结果", resEst: "🚀 模拟结果",
-                resAngle: "所需起跳角度", resAir: "滞空时间", resH1: "起跳重心高度",
-                resDist: "预测距离", resVx: "水平初速 (vx)", resVy: "垂直初速 (vy)",
-                btnBackP: "◀ 重新调整参数",
-                gTitle: "📖 拍摄与测量指南", btnBackJ: "◀ 返回", btnBackJ2: "◀ 返回参数",
-                g1: "Step 1: 拍摄角度", g2: "Step 2: 助跑时间戳", g3: "Step 3: 跳跃时间戳",
-                gd1: "建议在距离中点垂直3米以上拍摄。",
-                gd2: "胸部到达标记 = <span class='highlight'>开始</span>。胸部到达起跳线 = <span class='highlight'>结束</span>。",
-                gd3: "脚离开地面 = <span class='highlight'>起跳</span>。接触沙坑 = <span class='highlight'>落地</span>。",
-                glStart: "开始", glEnd: "结束", glTakeoff: "起跳", glLand: "落地",
-                setTitle: "⚙️ 设置", lblLang: "语言", lblColor: "主题颜色",
-                setNote: "数据保存在本地以提高模拟精度。",
-                lblGen: "性别", lblHei: "身高", lblIns: "腿长", lblWei: "体重", lblFat: "体脂率", btnSave: "💾 保存",
-                errReach: "目前速度物理上无法达到 {dist}m。\n(最大: {max}m)",
-                errInput: "需要至少输入2个数据点。", errTime: "时间输入无效。",
-                spModel: "应用模型：生物力学加速度预测", spAvg: "平均速度：", spEst: "预测100米时间：约",
-                spApp: "✓ 已将身体信息应用于预测模型"
-            },
-            ko: {
-                navSprint: "🏃‍♂️ 스프린트", navJump: "🦘 도약", navSet: "⚙️ 설정",
-                sprintTitle: "🏃‍♂️ 스프린트 모드", manual: "수동", elec: "전자",
-                sprintNote: "*전자 계측시 0m에 '0'입력<br>(수동은 +0.28초 자동 추가)",
-                btnSprint: "100m 예상 계산",
-                jumpTitle: "🦘 도약 파라미터", btnGuide: "📖 가이드 보기",
-                jumpLock: "*시뮬레이션에 신장 데이터 필수", btnLock: "⚙️ 신체 정보 설정",
-                revData: "[역산 데이터]", estData: "[추정 데이터]", common1: "[도움닫기 데이터]", common2: "[착지 자세]",
-                inTarget: "기록 (목표/실적)", inSpeed: "도움닫기 속도", inLoss: "속도 손실률 (%)", inAngle: "발구름 각도 (°)",
-                inKnee: "착지 무릎 각도 (°)", kneeNote: "*착지 순간의 무릎 각도 입력",
-                last10m: "라스트 10m",
-                btnEst: "🚀 비거리 추정", btnRev: "🔄 각도 역산",
-                resRev: "🔄 역산 결과", resEst: "🚀 시뮬레이션 결과",
-                resAngle: "요구 발구름 각도", resAir: "체공 시간", resH1: "발구름 무게중심",
-                resDist: "추정 비거리", resVx: "수평 초속 (vx)", resVy: "수직 초속 (vy)",
-                btnBackP: "◀ 파라미터 재조정",
-                gTitle: "📖 가이드", btnBackJ: "◀ 뒤로", btnBackJ2: "◀ 파라미터로",
-                g1: "Step 1: 촬영 앵글", g2: "Step 2: 도움닫기 타임스탬프", g3: "Step 3: 도약 타임스탬프",
-                gd1: "수직으로 3m 이상 떨어진 곳에서 촬영 권장.",
-                gd2: "가슴이 마크 도달 = <span class='highlight'>시작</span>. 발구름선 도달 = <span class='highlight'>종료</span>.",
-                gd3: "발이 땅에서 떨어짐 = <span class='highlight'>발구름</span>. 모래에 닿음 = <span class='highlight'>착지</span>.",
-                glStart: "시작", glEnd: "종료", glTakeoff: "발구름", glLand: "착지",
-                setTitle: "⚙️ 설정", lblLang: "언어", lblColor: "테마 색상",
-                setNote: "데이터는 기기에 저장됩니다.",
-                lblGen: "성별", lblHei: "신장", lblIns: "인심", lblWei: "체중", lblFat: "체지방률", btnSave: "💾 저장",
-                errReach: "현재 속도로는 물리적으로 {dist}m에 도달 불가.\n(최대: {max}m)",
-                errInput: "최소 2개 지점 입력 필요.", errTime: "시간 오류.",
-                spModel: "모델: 생체역학 가속도", spAvg: "평균 속도:", spEst: "예상 100m: 약",
-                spApp: "✓ 신체 정보 적용됨"
-            },
-            fr: { navSprint:"SPRINT", navJump:"JUMP", navSet:"SET", sprintTitle:"SPRINT", manual:"Manual", elec:"Elec", sprintNote:"*Auto +0.28s for manual", btnSprint:"Calc 100m", jumpTitle:"Jump Params", btnGuide:"Guide", jumpLock:"*Height required", btnLock:"Set Body Info", revData:"[Reverse]", estData:"[Estimate]", common1:"[Approach]", common2:"[Landing]", inTarget:"Record (m)", inSpeed:"Approach Speed", inLoss:"Loss (%)", inAngle:"Takeoff Angle", inKnee:"Knee Angle", kneeNote:"*Input landing knee angle", last10m:"Last 10m", btnEst:"Estimate Dist", btnRev:"Reverse Angle", resRev:"Reverse Results", resEst:"Est Results", resAngle:"Req Angle", resAir:"Air Time", resH1:"COM Height", resDist:"Est Dist", resVx:"Vx", resVy:"Vy", btnBackP:"Back", gTitle:"Guide", btnBackJ:"Back", btnBackJ2:"Back", g1:"S1", g2:"S2", g3:"S3", gd1:"Shoot from 3m away.", gd2:"Chest at mark=Start.", gd3:"Leave=Takeoff, Touch=Land.", glStart:"Start", glEnd:"End", glTakeoff:"Takeoff", glLand:"Land", setTitle:"Settings", lblLang:"Lang", lblColor:"Color", setNote:"Saved locally.", lblGen:"Gender", lblHei:"Height", lblIns:"Inseam", lblWei:"Weight", lblFat:"Fat %", btnSave:"Save", errReach:"Cannot reach {dist}m. (Max: {max}m)", errInput:"Need 2 pts.", errTime:"Invalid time.", spModel:"Model: Biomechanics", spAvg:"Avg Speed:", spEst:"Est 100m:", spApp:"✓ Body info applied" },
-            pt: { navSprint:"SPRINT", navJump:"JUMP", navSet:"SET", sprintTitle:"SPRINT", manual:"Manual", elec:"Elec", sprintNote:"*Auto +0.28s for manual", btnSprint:"Calc 100m", jumpTitle:"Jump Params", btnGuide:"Guide", jumpLock:"*Height required", btnLock:"Set Body Info", revData:"[Reverse]", estData:"[Estimate]", common1:"[Approach]", common2:"[Landing]", inTarget:"Record (m)", inSpeed:"Approach Speed", inLoss:"Loss (%)", inAngle:"Takeoff Angle", inKnee:"Knee Angle", kneeNote:"*Input landing knee angle", last10m:"Last 10m", btnEst:"Estimate Dist", btnRev:"Reverse Angle", resRev:"Reverse Results", resEst:"Est Results", resAngle:"Req Angle", resAir:"Air Time", resH1:"COM Height", resDist:"Est Dist", resVx:"Vx", resVy:"Vy", btnBackP:"Back", gTitle:"Guide", btnBackJ:"Back", btnBackJ2:"Back", g1:"S1", g2:"S2", g3:"S3", gd1:"Shoot from 3m away.", gd2:"Chest at mark=Start.", gd3:"Leave=Takeoff, Touch=Land.", glStart:"Start", glEnd:"End", glTakeoff:"Takeoff", glLand:"Land", setTitle:"Settings", lblLang:"Lang", lblColor:"Color", setNote:"Saved locally.", lblGen:"Gender", lblHei:"Height", lblIns:"Inseam", lblWei:"Weight", lblFat:"Fat %", btnSave:"Save", errReach:"Cannot reach {dist}m. (Max: {max}m)", errInput:"Need 2 pts.", errTime:"Invalid time.", spModel:"Model: Biomechanics", spAvg:"Avg Speed:", spEst:"Est 100m:", spApp:"✓ Body info applied" },
-            es: { navSprint:"SPRINT", navJump:"JUMP", navSet:"SET", sprintTitle:"SPRINT", manual:"Manual", elec:"Elec", sprintNote:"*Auto +0.28s for manual", btnSprint:"Calc 100m", jumpTitle:"Jump Params", btnGuide:"Guide", jumpLock:"*Height required", btnLock:"Set Body Info", revData:"[Reverse]", estData:"[Estimate]", common1:"[Approach]", common2:"[Landing]", inTarget:"Record (m)", inSpeed:"Approach Speed", inLoss:"Loss (%)", inAngle:"Takeoff Angle", inKnee:"Knee Angle", kneeNote:"*Input landing knee angle", last10m:"Last 10m", btnEst:"Estimate Dist", btnRev:"Reverse Angle", resRev:"Reverse Results", resEst:"Est Results", resAngle:"Req Angle", resAir:"Air Time", resH1:"COM Height", resDist:"Est Dist", resVx:"Vx", resVy:"Vy", btnBackP:"Back", gTitle:"Guide", btnBackJ:"Back", btnBackJ2:"Back", g1:"S1", g2:"S2", g3:"S3", gd1:"Shoot from 3m away.", gd2:"Chest at mark=Start.", gd3:"Leave=Takeoff, Touch=Land.", glStart:"Start", glEnd:"End", glTakeoff:"Takeoff", glLand:"Land", setTitle:"Settings", lblLang:"Lang", lblColor:"Color", setNote:"Saved locally.", lblGen:"Gender", lblHei:"Height", lblIns:"Inseam", lblWei:"Weight", lblFat:"Fat %", btnSave:"Save", errReach:"Cannot reach {dist}m. (Max: {max}m)", errInput:"Need 2 pts.", errTime:"Invalid time.", spModel:"Model: Biomechanics", spAvg:"Avg Speed:", spEst:"Est 100m:", spApp:"✓ Body info applied" }
-        };
+        const amazonAds = [
+            { url: "https://amzn.to/4fDQFLi", img: "71XgMDpjg6L._AC_SL1499_.jpg" },
+            { url: "https://amzn.to/4yqTJSp", img: "71SjCO3uWjL._AC_SL1500_.jpg" },
+            { url: "https://amzn.to/4fEqlRa", img: "61E5S5LfQGL._AC_SL1500_.jpg" },
+            { url: "https://amzn.to/4pHHYDn", img: "51s3l02VnSL._AC_SX679_.jpg" },
+            { url: "https://amzn.to/4hdrhNB", img: "51BpQkLDR2L._AC_SL1200_.jpg" },
+            { url: "https://amzn.to/4vA9bsR", img: "51o6bbI9bqL._AC_SL1300_.jpg" }
+        ];
+        
+        let adCurrentIndex = 0;
+        
+        function rotateAds() {
+            const adContainers = document.querySelectorAll('.ad-banner, .ad-side');
+            if (adContainers.length === 0) return;
 
-        let curLang = 'ja';
-
-        function renderTranslations() {
-            const t = i18n[curLang];
-            document.getElementById('nav-sprint').innerText = t.navSprint;
-            document.getElementById('nav-jump').innerText = t.navJump;
-            document.getElementById('nav-settings').innerText = t.navSet;
-            
-            document.getElementById('sprint-title').innerText = t.sprintTitle;
-            document.getElementById('sprint-manual').innerText = t.manual;
-            document.getElementById('sprint-elec').innerText = t.elec;
-            document.getElementById('sprint-note').innerHTML = t.sprintNote;
-            document.getElementById('sprint-btn-calc').innerText = t.btnSprint;
-
-            document.getElementById('jump-title').innerText = t.jumpTitle;
-            document.getElementById('btn-show-guide').innerText = t.btnGuide;
-            document.getElementById('jump-lock-text').innerText = t.jumpLock;
-            document.getElementById('btn-goto-settings').innerText = t.btnLock;
-
-            document.getElementById('jump-h-rev').innerText = t.revData;
-            document.getElementById('jump-h-est').innerText = t.estData;
-            document.getElementById('jump-h-common1').innerText = t.common1;
-            document.getElementById('jump-h-common2').innerText = t.common2;
-
-            document.getElementById('lbl-in-target').innerText = t.inTarget;
-            document.getElementById('lbl-in-speed').innerText = t.inSpeed;
-            document.getElementById('lbl-in-loss').innerText = t.inLoss;
-            document.getElementById('lbl-in-angle').innerText = t.inAngle;
-            document.getElementById('lbl-in-knee').innerText = t.inKnee;
-            document.getElementById('lbl-knee-note').innerText = t.kneeNote;
-            
-            updateJumpInputs(); // Update the badge text
-
-            document.getElementById('btn-run-est').innerText = t.btnEst;
-            document.getElementById('btn-run-rev').innerText = t.btnRev;
-
-            document.getElementById('btn-back-params').innerText = t.btnBackP;
-
-            document.getElementById('guide-title').innerText = t.gTitle;
-            document.getElementById('btn-back-jump').innerText = t.btnBackJ;
-            document.getElementById('btn-back-jump2').innerText = t.btnBackJ2;
-            document.getElementById('g-step1').innerText = t.g1;
-            document.getElementById('g-step2').innerText = t.g2;
-            document.getElementById('g-step3').innerText = t.g3;
-            document.getElementById('g-desc1').innerHTML = t.gd1;
-            document.getElementById('g-desc2').innerHTML = t.gd2;
-            document.getElementById('g-desc3').innerHTML = t.gd3;
-            document.getElementById('g-lbl-start').innerText = t.glStart;
-            document.getElementById('g-lbl-end').innerText = t.glEnd;
-            document.getElementById('g-lbl-takeoff').innerText = t.glTakeoff;
-            document.getElementById('g-lbl-land').innerText = t.glLand;
-
-            document.getElementById('set-title').innerText = t.setTitle;
-            document.getElementById('lbl-lang').innerText = t.lblLang;
-            document.getElementById('lbl-color').innerText = t.lblColor;
-            document.getElementById('set-note').innerText = t.setNote;
-            document.getElementById('lbl-gender').innerText = t.lblGen;
-            document.getElementById('lbl-height').innerText = t.lblHei;
-            document.getElementById('lbl-inseam').innerText = t.lblIns;
-            document.getElementById('lbl-weight').innerText = t.lblWei;
-            document.getElementById('lbl-bodyfat').innerText = t.lblFat;
-            document.getElementById('btn-save-set').innerText = t.btnSave;
-        }
-
-        function changeLang(lang) {
-            curLang = lang;
-            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(`btn-${lang}`).classList.add('active');
-            renderTranslations();
-        }
-
-        // --- カラーテーマ管理 ---
-        const colors = {
-            blue: '#2196F3',
-            red: '#e74c3c',
-            green: '#10b981',
-            yellow: '#f59e0b',
-            purple: '#a855f7',
-            dark: '#334155'
-        };
-        function changeColor(c, btn) {
-            document.documentElement.style.setProperty('--primary-color', colors[c]);
-            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if(canvas.clientWidth > 0 && lastSimData) {
-                // 色が変わったので再描画
-                startAnimation(...lastSimData);
-            }
-        }
-
-        // --- 画面表示コントロール ---
-        function showScreen(screenId) {
-            document.querySelectorAll('.screen-content').forEach(el => el.style.display = 'none');
-            document.getElementById(screenId).style.display = 'block';
-            window.scrollTo(0, 0);
-
-            let navIds = ['nav-sprint', 'nav-jump', 'nav-settings'];
-            navIds.forEach(id => { let el = document.getElementById(id); if(el) el.classList.remove('active'); });
-            
-            if(screenId === 'sprint-screen') document.getElementById('nav-sprint').classList.add('active');
-            if(screenId === 'jump-screen' || screenId === 'jump-result-screen' || screenId === 'guide-screen') document.getElementById('nav-jump').classList.add('active');
-            if(screenId === 'settings-screen') document.getElementById('nav-settings').classList.add('active');
-
-            if(screenId === 'settings-screen') loadSettings();
-            if(screenId === 'jump-screen') { checkJumpLock(); updateJumpInputs(); }
-            if(screenId === 'jump-result-screen') setupCanvas();
-        }
-
-        // --- 身体情報管理 ---
-        function saveSettings() {
-            localStorage.setItem('tf_gender', document.getElementById('user-gender').value);
-            localStorage.setItem('tf_height', document.getElementById('user-height').value);
-            localStorage.setItem('tf_inseam', document.getElementById('user-inseam').value);
-            localStorage.setItem('tf_weight', document.getElementById('user-weight').value);
-            localStorage.setItem('tf_bodyfat', document.getElementById('user-bodyfat').value);
-            
-            showScreen('jump-screen');
-        }
-
-        function loadSettings() {
-            if(localStorage.getItem('tf_gender')) document.getElementById('user-gender').value = localStorage.getItem('tf_gender');
-            if(localStorage.getItem('tf_height')) document.getElementById('user-height').value = localStorage.getItem('tf_height');
-            if(localStorage.getItem('tf_inseam')) document.getElementById('user-inseam').value = localStorage.getItem('tf_inseam');
-            if(localStorage.getItem('tf_weight')) document.getElementById('user-weight').value = localStorage.getItem('tf_weight');
-            if(localStorage.getItem('tf_bodyfat')) document.getElementById('user-bodyfat').value = localStorage.getItem('tf_bodyfat');
-        }
-
-        function checkJumpLock() {
-            let height = parseFloat(localStorage.getItem('tf_height')) || 0;
-            let msg = document.getElementById('jump-lock-msg');
-            let inputsArea = document.getElementById('jump-inputs-container');
-
-            if(height > 0) {
-                msg.style.display = 'none';
-                inputsArea.classList.remove('locked-overlay');
-            } else {
-                msg.style.display = 'block';
-                inputsArea.classList.add('locked-overlay');
-            }
-        }
-
-        // --- 跳躍パラメータ入力時のテキスト更新 ---
-        function updateJumpInputs() {
-            const t = i18n[curLang];
-            let target = parseFloat(document.getElementById('in-target').value);
-            let speed = parseFloat(document.getElementById('in-speed').value);
-            let lossPercent = parseFloat(document.getElementById('in-loss').value);
-            let angleDeg = parseFloat(document.getElementById('in-angle').value);
-            let kneeAngle = document.getElementById('in-knee').value;
-            let distVal = parseFloat(document.getElementById('in-measure-dist').value);
-
-            document.getElementById('in-target-val').innerText = target.toFixed(2) + " m";
-            document.getElementById('in-speed-val').innerText = speed.toFixed(2) + " m/s";
-            document.getElementById('in-loss-val').innerText = lossPercent.toFixed(1) + " %";
-            document.getElementById('in-angle-val').innerText = angleDeg.toFixed(1) + " °";
-            document.getElementById('in-knee-val').innerText = kneeAngle + " °";
-
-            let time10m = (10 / speed).toFixed(2);
-            let timeDist = (distVal / speed).toFixed(2);
-            let timesHtml = `<span class="badge-time">${t.last10m}: ${time10m}s</span>`;
-            if(distVal !== 10) {
-                timesHtml += `<span class="badge-time" style="background:#34495e;">${distVal}m: ${timeDist}s</span>`;
-            }
-            document.getElementById('in-speed-times').innerHTML = timesHtml;
-        }
-
-        // --- Canvas セットアップ ---
-        const canvas = document.getElementById('jumpCanvas');
-        let animationProgress = 0; let animationId = null; let timeoutId = null; let lastSimData = null;
-        function setupCanvas() { 
-            const dpr = window.devicePixelRatio || 1; 
-            const container = canvas.parentElement;
-            if (!container || container.style.display === 'none') return;
-            const w = container.clientWidth || 320; 
-            if (w === 0) return;
-            canvas.width = w * dpr; canvas.height = 210 * dpr; 
-            const ctx = canvas.getContext('2d');
-            ctx.scale(dpr, dpr); 
-        }
-        window.addEventListener('resize', () => { if(document.getElementById('jump-result-screen').style.display==='block'){ setupCanvas(); if(lastSimData) startAnimation(...lastSimData); } });
-
-        // --- シミュレーション実行 (逆算はスピード・記録から角度を算出) ---
-        function runJumpSimulation(mode) {
-            const t = i18n[curLang];
-            let heightCm = parseFloat(localStorage.getItem('tf_height')) || 0;
-            if (heightCm == 0) return; 
-            
-            let inseamCm = parseFloat(localStorage.getItem('tf_inseam')) || (heightCm * 0.45);
-            let kneeAngle = parseFloat(document.getElementById('in-knee').value);
-            let speed = parseFloat(document.getElementById('in-speed').value);
-            let lossPercent = parseFloat(document.getElementById('in-loss').value);
-
-            const g = 9.81; const L1 = 0.35; 
-            const h1 = (inseamCm / 100) + ((heightCm - inseamCm) / 100) * 0.27; 
-            const L_thigh = (inseamCm / 100) * (60 / 110); 
-            const L_shin = (inseamCm / 100) * (50 / 110);
-            const shin_rad = (180 - kneeAngle) * Math.PI / 180;
-            const h_knee = L_shin * Math.sin(shin_rad); 
-            const x_knee = L_shin * Math.cos(shin_rad);
-            const h_hip = h_knee; 
-            const x_hip = x_knee + L_thigh;
-            const h2 = h_hip + 0.10; 
-            const L3 = x_hip - 0.10; 
-
-            let v0 = speed * (1 - (lossPercent / 100));
-            let cardsHtml = '';
-            let vx, vy, T_air, distance;
-
-            if (mode === 'reverse') {
-                document.getElementById('res-screen-title').innerHTML = t.resRev;
-                document.getElementById('res-screen-title').style.color = "var(--accent)";
-
-                let target = parseFloat(document.getElementById('in-target').value);
+            adContainers.forEach((container, index) => {
+                let linkIndex = (adCurrentIndex + index) % amazonAds.length;
+                let ad = amazonAds[linkIndex];
                 
-                // 二分探索で要求される踏切角度を探索
-                let bestAngle = null;
-                let minDiff = Infinity;
-                let maxDist = -1;
+                // 画像がない環境でもローテーションが分かるように番号を振ります
+                let fallbackStr = `<div style='padding:5px; text-align:center; color:#999; font-size:12px; border:1px dashed #ccc; width:90%; border-radius:4px;'>🛒 広告画像 (${linkIndex + 1})</div>`;
                 
-                for (let a = 5; a <= 45; a += 0.1) {
-                    let rad = a * Math.PI / 180;
-                    let tvx = v0 * Math.cos(rad);
-                    let tvy = v0 * Math.sin(rad);
-                    let insideSqrt = tvy * tvy + 2 * g * (h1 - h2);
-                    if (insideSqrt < 0) continue;
-                    let t_air = (tvy + Math.sqrt(insideSqrt)) / g;
-                    let dist = L1 + tvx * t_air + L3;
-                    
-                    if (dist > maxDist) maxDist = dist;
-
-                    let diff = Math.abs(dist - target);
-                    if (diff < minDiff) { minDiff = diff; bestAngle = a; }
-                }
-
-                if (maxDist < target) {
-                    alert(t.errReach.replace('{dist}', target).replace('{max}', maxDist.toFixed(2)));
-                    return;
-                }
-
-                let angleRad = bestAngle * Math.PI / 180;
-                vx = v0 * Math.cos(angleRad);
-                vy = v0 * Math.sin(angleRad);
-                T_air = (vy + Math.sqrt(vy * vy + 2 * g * (h1 - h2))) / g;
-                distance = target; 
+                container.innerHTML = `
+                    <a href="${ad.url}" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; width: 100%; height: 100%; align-items: center; justify-content: center; text-decoration: none; padding: 2px;">
+                        <img src="${ad.img}" alt="おすすめ陸上アイテム" style="max-width: 100%; max-height: calc(100% - 18px); object-fit: contain;">
+                        <span style="font-size: 10px; font-weight: bold; color: #ff9900; margin-top: 2px;">Amazonでチェック ▶</span>
+                    </a>`;
                 
-                cardsHtml = `
-                    <div class="result-card highlight-rev" style="grid-column: span 2;">
-                        <div class="result-label">${t.resAngle}</div>
-                        <div class="result-value">${bestAngle.toFixed(1)} <span class="unit">°</span></div>
-                    </div>
-                    <div class="result-card">
-                        <div class="result-label">${t.resAir}</div>
-                        <div class="result-value">${T_air.toFixed(2)} <span class="unit">s</span></div>
-                    </div>
-                    <div class="result-card">
-                        <div class="result-label">${t.resH1}</div>
-                        <div class="result-value">${h1.toFixed(2)} <span class="unit">m</span></div>
-                    </div>
-                `;
-
-            } else if (mode === 'estimate') {
-                document.getElementById('res-screen-title').innerHTML = t.resEst;
-                document.getElementById('res-screen-title').style.color = "var(--primary-color)";
-
-                let angleDeg = parseFloat(document.getElementById('in-angle').value);
-                let angleRad = angleDeg * (Math.PI / 180);
-                vx = v0 * Math.cos(angleRad);
-                vy = v0 * Math.sin(angleRad);
-                
-                let insideSqrt = vy * vy + 2 * g * (h1 - h2);
-                T_air = 0; distance = 0;
-                
-                if (insideSqrt >= 0) {
-                    T_air = (vy + Math.sqrt(insideSqrt)) / g;
-                    distance = L1 + (vx * T_air) + L3;
-                }
-
-                cardsHtml = `
-                    <div class="result-card highlight">
-                        <div class="result-label">${t.resDist}</div>
-                        <div class="result-value">${distance.toFixed(2)} <span class="unit">m</span></div>
-                    </div>
-                    <div class="result-card highlight">
-                        <div class="result-label">${t.resAir}</div>
-                        <div class="result-value">${T_air.toFixed(2)} <span class="unit">s</span></div>
-                    </div>
-                    <div class="result-card">
-                        <div class="result-label">${t.resVx}</div>
-                        <div class="result-value">${vx.toFixed(2)} <span class="unit">m/s</span></div>
-                    </div>
-                    <div class="result-card">
-                        <div class="result-label">${t.resVy}</div>
-                        <div class="result-value">${vy.toFixed(2)} <span class="unit">m/s</span></div>
-                    </div>
-                `;
-            }
-
-            document.getElementById('jump-result-cards').innerHTML = cardsHtml;
-            
-            showScreen('jump-result-screen');
-            lastSimData = [h1, h2, vx, vy, T_air, distance, L1, L3, h_knee, x_knee];
-            setTimeout(() => { startAnimation(...lastSimData); }, 100);
-        }
-
-        // --- Canvas アニメーション描画 ---
-        function startAnimation(h1, h2, vx, vy, T_air, L_rec, L1, L3, h_knee, x_knee) {
-            if (canvas.clientWidth === 0) return;
-            if (animationId) cancelAnimationFrame(animationId);
-            if (timeoutId) clearTimeout(timeoutId);
-            animationProgress = 0;
-
-            const rootStyle = getComputedStyle(document.documentElement);
-            const accentCol = rootStyle.getPropertyValue('--primary-color').trim();
-
-            const g = 9.81; const dpr = window.devicePixelRatio || 1;
-            const w = canvas.width / dpr; const h = 210;
-            const ctx = canvas.getContext('2d');
-            
-            const pad = 40; const scaleX = (w - pad*2) / Math.max(L_rec + 1.0, 8.0);
-            const max_vy = vy > 0 ? vy : 0; 
-            const scaleY = (h - 50) / Math.max(h1 + (max_vy * max_vy) / (2 * g) + 0.3, 1.8);
-            const groundY = h - 40;
-
-            function drawFrame() {
-                ctx.clearRect(0, 0, w, h);
-                ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(w, groundY); ctx.stroke();
-                
-                ctx.fillStyle = '#64748b'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
-                ctx.textBaseline = 'top'; ctx.lineWidth = 1; ctx.strokeStyle = '#e2e8f0';
-                const maxMeter = Math.ceil(Math.max(L_rec + 1.0, 8.0));
-                for (let d = 0; d <= maxMeter; d += 0.5) {
-                    const tickX = pad + (L1 + d) * scaleX;
-                    if (tickX > w - 10) continue;
-                    ctx.beginPath(); ctx.moveTo(tickX, groundY);
-                    if (d % 1 === 0) { ctx.lineTo(tickX, groundY + 6); ctx.fillText(d + 'm', tickX, groundY + 8); } 
-                    else { ctx.lineTo(tickX, groundY + 4); }
-                    ctx.stroke();
-                }
-
-                const boardX = pad + L1 * scaleX;
-                ctx.fillStyle = '#ffffff'; ctx.fillRect(boardX - 8, groundY - 6, 8, 6);
-                ctx.fillStyle = '#ef4444'; ctx.fillRect(boardX, groundY - 6, 2, 6);
-                ctx.fillStyle = '#e2e8f0'; ctx.fillRect(boardX + 2.0 * scaleX, groundY, w, 6);
-
-                ctx.strokeStyle = 'rgba(33, 150, 243, 0.3)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath();
-                for (let i = 0; i <= 60; i++) {
-                    const t = (T_air * i) / 60; const px = pad + (L1 + vx * t) * scaleX; const py = groundY - (h1 + vy * t - 0.5 * g * t * t) * scaleY;
-                    if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
-                } ctx.stroke(); ctx.setLineDash([]);
-
-                ctx.strokeStyle = accentCol; ctx.lineWidth = 3; ctx.beginPath();
-                const curSteps = Math.floor(60 * animationProgress);
-                for (let i = 0; i <= curSteps; i++) {
-                    const t = (T_air * i) / 60; const px = pad + (L1 + vx * t) * scaleX; const py = groundY - (h1 + vy * t - 0.5 * g * t * t) * scaleY;
-                    if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
-                } ctx.stroke();
-
-                const t = T_air * animationProgress;
-                const cX = pad + (L1 + vx * t) * scaleX; const cY = groundY - (h1 + vy * t - 0.5 * g * t * t) * scaleY;
-
-                const landX = pad + (L1 + vx * T_air) * scaleX; const landY = groundY - h2 * scaleY;
-                const hX = pad + ((L1 + vx * T_air) - 0.10) * scaleX; const hY = groundY - (h2 - 0.10) * scaleY;
-                const heelX = (L1 + vx * T_air) + L3; 
-                const kX = pad + (heelX - x_knee) * scaleX; const kY = groundY - h_knee * scaleY;
-                const hlX = pad + heelX * scaleX;
-
-                ctx.beginPath(); ctx.moveTo(landX, landY); ctx.lineTo(hX, hY); ctx.lineTo(kX, kY); ctx.lineTo(hlX, groundY);
-                ctx.strokeStyle = 'rgba(245, 158, 11, 0.9)'; ctx.lineWidth = 2.5; ctx.stroke();
-                
-                ctx.beginPath(); ctx.arc(hlX, groundY, 3, 0, Math.PI*2); ctx.fillStyle = '#ef4444'; ctx.fill();
-                ctx.beginPath(); ctx.arc(landX, landY, 3, 0, Math.PI*2); ctx.fillStyle = accentCol; ctx.globalAlpha = 0.5; ctx.fill(); ctx.globalAlpha = 1.0;
-                ctx.beginPath(); ctx.arc(cX, cY, 5, 0, Math.PI * 2); ctx.fillStyle = accentCol; ctx.fill();
-
-                animationProgress += 0.015;
-                if (animationProgress <= 1.0) {
-                    animationId = requestAnimationFrame(drawFrame);
-                } else {
-                    timeoutId = setTimeout(() => { 
-                        startAnimation(h1, h2, vx, vy, T_air, L_rec, L1, L3, h_knee, x_knee); 
-                    }, 1200);
-                }
-            } drawFrame();
-        }
-
-        // --- SPRINTモード関連 ---
-        let currentTimingMode = 'manual';
-        function setTimingMode(mode) {
-            currentTimingMode = mode;
-            let btns = document.querySelectorAll('#timing-toggle .toggle-btn');
-            btns[0].classList.remove('active');
-            btns[1].classList.remove('active');
-            if(mode === 'manual') btns[0].classList.add('active');
-            else btns[1].classList.add('active');
-        }
-
-        const sprintInputs = document.querySelectorAll('.sprint-input');
-        sprintInputs.forEach((input, index) => {
-            input.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    if (index + 1 < sprintInputs.length) sprintInputs[index + 1].focus();
-                    else input.blur();
+                // JS側から安全にエラー時(画像なし時)の処理を追加
+                const imgEl = container.querySelector('img');
+                if (imgEl) {
+                    imgEl.onerror = function() {
+                        this.outerHTML = fallbackStr;
+                    };
                 }
             });
-        });
-
-        function calculate100m() {
-            const t = i18n[curLang];
-            let validPoints = [];
-            const distances = [0, 10, 20, 30, 40, 50, 60];
-            sprintInputs.forEach((input, index) => {
-                let val = input.value;
-                if (val !== "" && !isNaN(val)) {
-                    let d = distances[index];
-                    let t_val = parseFloat(val);
-                    if (currentTimingMode === 'manual' && !(d === 0 && t_val === 0)) { t_val += 0.28; }
-                    validPoints.push({ distance: d, time: t_val });
-                }
-            });
-
-            if (validPoints.length < 2) {
-                document.getElementById('sprint-result').innerHTML = `<span style='color:var(--danger); font-size:14px;'>${t.errInput}</span>`;
-                return;
-            }
-
-            let firstP = validPoints[0]; let lastP = validPoints[validPoints.length - 1];
-            let distanceDiff = lastP.distance - firstP.distance; let timeDiff = lastP.time - firstP.time;
-
-            if (timeDiff <= 0) {
-                document.getElementById('sprint-result').innerHTML = `<span style='color:var(--danger); font-size:14px;'>${t.errTime}</span>`;
-                return;
-            }
-
-            let avgSpeed = distanceDiff / timeDiff; let avgSpeedKmh = avgSpeed * 3.6;       
-
-            let sex = localStorage.getItem('tf_gender') || 'M';
-            let h = parseFloat(localStorage.getItem('tf_height')) || 0;
-            let w = parseFloat(localStorage.getItem('tf_weight')) || 0;
-            let bf = parseFloat(localStorage.getItem('tf_bodyfat')) || 0;
             
-            let mod_accel = 1.0; let mod_decel = 1.0; 
-            let physioMsg = ""; let hasPhysio = false;
-
-            if(w > 0 && bf > 0) {
-                hasPhysio = true;
-                let idealBF = (sex === 'F') ? 18 : 10;
-                if(sex === 'TQ+') idealBF = 14;
-                let bfDiff = bf - idealBF;
-                if(bfDiff > 0) { mod_accel = Math.max(0.85, 1.0 - (bfDiff * 0.005)); } 
-                else { mod_accel = Math.min(1.05, 1.0 + (Math.abs(bfDiff) * 0.002)); }
-            }
-            if(h > 0) {
-                hasPhysio = true;
-                let hDiff = h - 170; 
-                mod_decel = Math.max(0.75, 1.0 - (hDiff * 0.005));
-            }
-            if(sex === 'F') { mod_decel *= 1.1; }
-
-            if(hasPhysio) {
-                physioMsg = `<div style="font-size: 11px; color: var(--primary-color); margin-bottom: 5px; font-weight:bold;">${t.spApp}</div>`;
-            }
-
-            let est100m = 0; let v_initial = 0; 
-            if (validPoints.length === 2 && firstP.distance === 0 && firstP.time === 0) {
-                let physiologicalFactor = 1.17 * mod_accel; 
-                v_initial = avgSpeed * physiologicalFactor;
-            } else {
-                let prevP = validPoints[validPoints.length - 2];
-                let sectDist = lastP.distance - prevP.distance;
-                let sectTime = lastP.time - prevP.time;
-                v_initial = sectDist / sectTime;
-            }
-
-            let remainingDist = 100 - lastP.distance; let a_proj = 0; 
-            if (lastP.distance < 60) { a_proj = 0.15 * mod_accel; } 
-            else { a_proj = -0.06 * mod_decel; }
-
-            let remainingTime = 0;
-            if (Math.abs(a_proj) < 0.001) {
-                remainingTime = remainingDist / v_initial;
-            } else {
-                let insideSqrt = Math.pow(v_initial, 2) + 2 * a_proj * remainingDist;
-                if (insideSqrt < 0) { remainingTime = remainingDist / v_initial; } 
-                else { remainingTime = (-v_initial + Math.sqrt(insideSqrt)) / a_proj; }
-            }
-
-            est100m = lastP.time + remainingTime;
-
-            document.getElementById('sprint-result').innerHTML = `
-                ${physioMsg}
-                <div style="font-size: 12px; color: var(--text-sub); margin-bottom: 5px; background: #f1f5f9; padding: 6px; border-radius: 4px;">${t.spModel} (a=${a_proj > 0 ? '+'+a_proj.toFixed(3) : a_proj.toFixed(3)} m/s²)</div>
-                <div style="font-size: 14px; color: var(--text-sub); margin-bottom: 5px; background: #fffbeb; padding: 8px; border-radius: 6px; border: 1px solid #fde68a;">${t.spAvg} <span style="color:var(--accent); font-weight:bold;">${avgSpeed.toFixed(2)} m/s</span> (${avgSpeedKmh.toFixed(1)} km/h)</div>
-                <div style="font-size: 16px; font-weight: bold; background: #eff6ff; padding: 10px; border-radius: 6px; border: 1px solid #93c5fd;">${t.spEst} <span style="font-size: 24px; color: var(--primary-color);">${est100m.toFixed(2)}</span> s</div>
-            `;
+            adCurrentIndex = (adCurrentIndex + 1) % amazonAds.length;
         }
 
-        window.onload = function() {
+        // 初期化処理を関数にまとめる
+        function initApp() {
             renderTranslations();
             loadSettings();
             showScreen('sprint-screen'); 
-        };
+            
+            // 広告ローテーションを開始 (初回実行と15秒ごとの切り替え)
+            rotateAds();
+            setInterval(rotateAds, 15000);
+        }
+
+        // 環境に関わらず、DOMの読み込み状態を判定して確実に実行させる
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
